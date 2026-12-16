@@ -1,0 +1,17 @@
+<Application x:Class="DualPad.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <SolidColorBrush x:Key="BgPrimary" Color="#111318"/>
+        <SolidColorBrush x:Key="BgCard" Color="#1A1E27"/>
+        <SolidColorBrush x:Key="BgSubtle" Color="#242A36"/>
+        <SolidColorBrush x:Key="BorderSubtle" Color="#2E3646"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#F2F5FA"/>
+        <SolidColorBrush x:Key="TextMuted" Color="#9AA4B8"/>
+        <SolidColorBrush x:Key="AccentBlue" Color="#3B82F6"/>
+        <SolidColorBrush x:Key="AccentGreen" Color="#22C55E"/>
+        <SolidColorBrush x:Key="AccentAmber" Color="#F59E0B"/>
+        <SolidColorBrush x:Key="AccentPurple" Color="#A855F7"/>
+    </Application.Resources>
+</Application>
