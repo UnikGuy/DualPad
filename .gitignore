@@ -1,0 +1,22 @@
+## .NET / Visual Studio / Rider
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+TestResults/
+*.nupkg
+*.snupkg
+
+## Build & Publish outputs
+publish/
+release/
+
+## OS & Editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
