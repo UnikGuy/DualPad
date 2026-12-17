@@ -11,6 +11,7 @@ using DualPad.Core.Models;
 using DualPad.Core.Output;
 using DualPad.Core.Processing;
 using DualPad.Core.Profiles;
+using DualPad.Core.Setup;
 using DualPad.Core.Udp;
 using WinForms = System.Windows.Forms;
 using Drawing = System.Drawing;
@@ -26,6 +27,7 @@ public partial class MainWindow : Window
     private readonly MotionMouseEngine _motionMouse = new();
     private readonly MacroEngine _macroEngine = new();
     private readonly DsuMotionServer _udpServer = new();
+    private readonly AppSettings _appSettings = AppSettings.Load();
     private WinForms.NotifyIcon? _trayIcon;
 
     private readonly ObservableCollection<ControllerDevice> _controllers = new();
@@ -137,6 +139,11 @@ public partial class MainWindow : Window
 
         Loaded += (_, _) =>
         {
+            if (!_appSettings.SkipDriverSetupOnStartup && !DriverChecker.IsViGEmBusInstalled())
+            {
+                OpenDriverSetupWizard();
+            }
+
             LoadProfiles();
             RefreshRunningApps();
             _manager.Start();
@@ -832,6 +839,14 @@ public partial class MainWindow : Window
     }
 
     private void RescanButton_Click(object sender, RoutedEventArgs e) => _manager.ScanNow();
+
+    private void DriverSetupButton_Click(object sender, RoutedEventArgs e) => OpenDriverSetupWizard();
+
+    private void OpenDriverSetupWizard()
+    {
+        var wizard = new DriverSetupWindow(_appSettings) { Owner = this };
+        wizard.ShowDialog();
+    }
 
     private void UsbSpeaker_Changed(object sender, RoutedEventArgs e)
     {

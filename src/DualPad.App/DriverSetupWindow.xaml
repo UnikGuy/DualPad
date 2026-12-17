@@ -1,0 +1,106 @@
+<Window x:Class="DualPad.App.DriverSetupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DualPad — Driver Setup Wizard"
+        Icon="Assets/DualPad.ico"
+        Width="620" Height="500"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource BgPrimary}"
+        Foreground="{StaticResource TextPrimary}">
+
+    <Window.Resources>
+        <Style x:Key="SetupCard" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource BgCard}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSubtle}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="14"/>
+        </Style>
+
+        <Style x:Key="SecondaryBtn" TargetType="Button">
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Background" Value="{StaticResource BgSubtle}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSubtle}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <Style x:Key="PrimaryBtn" TargetType="Button" BasedOn="{StaticResource SecondaryBtn}">
+            <Setter Property="Background" Value="{StaticResource AccentBlue}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,14">
+            <TextBlock Text="DualPad Driver Setup" FontSize="20" FontWeight="Bold"/>
+            <TextBlock Text="Install the required Windows virtual controller drivers so DualPad can emulate Xbox 360 / DualShock 4 controllers cleanly."
+                       FontSize="12" Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <!-- Step 1: ViGEmBus -->
+        <Border Grid.Row="1" Style="{StaticResource SetupCard}" Margin="0,0,0,12">
+            <StackPanel>
+                <DockPanel Margin="0,0,0,6">
+                    <TextBlock Text="Step 1: ViGEmBus Driver (Required)" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <Border x:Name="VigemBadge" DockPanel.Dock="Right" HorizontalAlignment="Right" CornerRadius="6" Padding="10,3" Background="#242A36">
+                        <TextBlock x:Name="VigemStatusText" Text="Checking..." FontSize="11" FontWeight="Bold"/>
+                    </Border>
+                </DockPanel>
+                <TextBlock Text="Creates virtual Xbox 360 and DualShock 4 controllers for games. Required for virtual controller emulation and rumble passthrough."
+                           FontSize="12" Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="Install via winget" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,0" Click="InstallVigemWinget_Click"/>
+                    <Button Content="Download from GitHub" Style="{StaticResource SecondaryBtn}" Click="DownloadVigem_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Step 2: HidHide -->
+        <Border Grid.Row="2" Style="{StaticResource SetupCard}" Margin="0,0,0,12">
+            <StackPanel>
+                <DockPanel Margin="0,0,0,6">
+                    <TextBlock Text="Step 2: HidHide Driver (Recommended)" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <Border x:Name="HidHideBadge" DockPanel.Dock="Right" HorizontalAlignment="Right" CornerRadius="6" Padding="10,3" Background="#242A36">
+                        <TextBlock x:Name="HidHideStatusText" Text="Checking..." FontSize="11" FontWeight="Bold"/>
+                    </Border>
+                </DockPanel>
+                <TextBlock Text="Hides your physical controller from games so they only see DualPad's virtual controller (prevents double-input issues). After installing, add DualPad.exe under HidHide's Applications tab."
+                           FontSize="12" Foreground="{StaticResource TextMuted}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                <WrapPanel>
+                    <Button Content="Install via winget" Style="{StaticResource PrimaryBtn}" Margin="0,0,8,6" Click="InstallHidHideWinget_Click"/>
+                    <Button Content="Download from GitHub" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,6" Click="DownloadHidHide_Click"/>
+                    <Button x:Name="OpenHidHideBtn" Content="Open HidHide Client" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,6" Click="OpenHidHide_Click"/>
+                    <Button x:Name="CopyExePathBtn" Content="Copy DualPad.exe Path" Style="{StaticResource SecondaryBtn}" Margin="0,0,0,6" Click="CopyExePath_Click"/>
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Status note -->
+        <TextBlock x:Name="ActionNoteText" Grid.Row="3" FontSize="11" Foreground="{StaticResource AccentBlue}"
+                   TextWrapping="Wrap" VerticalAlignment="Center" Margin="2,0"/>
+
+        <!-- Bottom Bar -->
+        <DockPanel Grid.Row="4" Margin="0,10,0,0">
+            <CheckBox x:Name="SkipStartupCheck" Content="Don't show automatically on startup"
+                      Foreground="{StaticResource TextPrimary}" VerticalAlignment="Center"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Re-check Drivers" Style="{StaticResource SecondaryBtn}" Margin="0,0,8,0" Click="Recheck_Click"/>
+                <Button Content="Continue to DualPad" Style="{StaticResource PrimaryBtn}" Click="Continue_Click"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>
